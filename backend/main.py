@@ -2,7 +2,8 @@
 import os
 import uuid
 import re
-
+from slowapi import Limiter
+from supabase import create_client
 from pathlib import PurePath
 from typing import Dict
 
@@ -611,8 +612,12 @@ def end_active_call(user_id: int):
 async def websocket_chat(
     websocket: WebSocket,
     token: str
-):
+):    
+    origin = websocket.headers.get("origin")
 
+    if origin not in allowed_origins:
+        await websocket.close(code=1008)
+        return
     db = next(get_db())
     user = None
 

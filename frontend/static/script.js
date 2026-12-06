@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://mychat-1-nkmv.onrender.com";
 
 const $ = (id) => document.getElementById(id);
 
@@ -1669,11 +1669,9 @@ function connectWebSocket() {
 
     if (!token) return;
 
-    const wsProtocol =
-        location.protocol === "https:" ? "wss:" : "ws:";
 
     const wsUrl =
-        `${wsProtocol}//127.0.0.1:8000/ws?token=${encodeURIComponent(token)}`;
+    `wss://mychat-1-nkmv.onrender.com/ws?token=${encodeURIComponent(token)}`;
 
     socket = new WebSocket(wsUrl);
 
