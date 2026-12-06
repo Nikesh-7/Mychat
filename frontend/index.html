@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyChat - Connect Together</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body>
+
+    <!-- AUTH SCREEN -->
+    <section id="authScreen" class="auth-screen">
+        <div class="auth-card">
+            <div class="auth-logo">M</div>
+            <h1>MyChat</h1>
+            <p>Connect, chat and stay together.</p>
+
+            <div class="auth-tabs">
+                <button type="button" id="loginTab" class="active">Login</button>
+                <button type="button" id="registerTab">Register</button>
+            </div>
+
+            <form id="authForm">
+                <div class="form-group hidden" id="nameGroup">
+                    <label for="nameInput">Full Name</label>
+                    <input type="text" id="nameInput"
+                           placeholder="Enter your name"
+                           autocomplete="name">
+                </div>
+
+                <div class="form-group">
+                    <label for="emailInput">Email Address</label>
+                    <input type="email" id="emailInput"
+                           placeholder="Enter your email"
+                           autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="passwordInput">Password</label>
+                    <input type="password" id="passwordInput"
+                           placeholder="Enter your password"
+                           autocomplete="current-password" required>
+                </div>
+
+                <p id="authError" class="error-message"></p>
+
+                <button type="submit" id="authSubmit">
+                    Login to MyChat
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MAIN CHAT APP -->
+    <main id="chatApp" class="app hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">M</div>
+                    <h2>MyChat</h2>
+
+                    <button type="button" id="themeButton"
+                            class="icon-btn" title="Toggle theme">☾</button>
+                </div>
+
+                <div class="profile-section">
+                    <div class="avatar" id="myAvatar">U</div>
+
+                    <div class="profile-info">
+                        <h3 id="myName">My Profile</h3>
+                        <span id="connectionStatus"
+                              class="connection-status disconnected">
+                            Connecting...
+                        </span>
+                    </div>
+
+                    <button type="button" id="logoutButton"
+                            class="icon-btn" title="Logout">↪</button>
+                </div>
+            </div>
+
+            <div class="sidebar-content">
+
+                <!-- SEARCH -->
+                <section class="search-container">
+                    <h3>Find People</h3>
+
+                    <input type="search" id="searchInput"
+                           placeholder="Search users...">
+
+                    <section id="searchSection" class="hidden">
+                        <button type="button" id="closeSearchButton"
+                                class="small-action">Close</button>
+                        <div id="searchResults"></div>
+                    </section>
+                </section>
+
+                <!-- FRIEND REQUESTS -->
+                <section class="requests-section">
+                    <div class="section-heading">
+                        <h3>Friend Requests</h3>
+                        <button type="button" id="refreshRequestsButton"
+                                class="small-action">Refresh</button>
+                    </div>
+
+                    <div id="requestList">
+                        <p class="empty-small">No pending requests</p>
+                    </div>
+                </section>
+
+                <!-- FRIENDS -->
+                <section class="friends-section">
+                    <h3>Messages</h3>
+
+                    <div id="chatList">
+                        <p class="empty-small">Your chats will appear here.</p>
+                    </div>
+                </section>
+            </div>
+        </aside>
+
+        <!-- CHAT AREA -->
+        <section class="chat-area">
+
+            <header class="chat-header">
+                <button type="button" id="backButton"
+                        class="icon-btn" title="Back">←</button>
+
+                <div class="avatar" id="headerAvatar">M</div>
+
+                <div class="chat-header-info">
+                    <h3 id="headerName">Welcome to MyChat</h3>
+                    <p id="headerStatus">Select a friend to start chatting</p>
+                </div>
+            </header>
+
+            <!-- MESSAGES -->
+            <div id="messages" class="messages">
+                <div class="welcome-panel">
+                    <div class="welcome-logo">M</div>
+                    <h2>Welcome to MyChat</h2>
+                    <p>Your conversations start here. Select a friend and start chatting!</p>
+                </div>
+            </div>
+
+            <!-- MESSAGE COMPOSER -->
+            <footer class="message-area">
+                <form id="messageForm" class="message-form">
+
+                    <input type="file" id="attachmentInput"
+                           accept=".jpg,.jpeg,.png,.webp,.pdf,.txt,.doc,.docx"
+                           hidden>
+
+                    <button type="button" id="attachButton"
+                            title="Attach file">＋</button>
+
+                    <input type="text" id="messageInput"
+                           placeholder="Type your message..."
+                           maxlength="5000" autocomplete="off" disabled>
+
+                    <button type="submit" id="sendButton" disabled>
+                        Send
+                    </button>
+                </form>
+
+                <p id="uploadStatus" class="muted"></p>
+            </footer>
+        </section>
+    </main>
+
+    <script src="static/script.js"></script>
+</body>
+</html>
